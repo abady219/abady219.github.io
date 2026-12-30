@@ -366,7 +366,7 @@ function ghDraw(v,n){if(v!=='apps'&&v!=='order')return;const box=$(v==='apps'?'v
  if(o.stage==='ask')bar.push(bt('أرسل الجواب','o',async()=>{if(!txt.value.trim())throw new Error('اكتب جوابك أول.');await post('go',txt.value)}));
  if(o.stage==='part')bar.push(bt('كمّلوا الباقي','o',()=>post('go','')));
  if(o.stage==='stop'||o.stage==='silent')bar.push(bt('كمّلوا من آخر مرحلة','o',()=>post('go','')));
- if(['ready','part','done'].includes(o.stage)||o.good)bar.push(bt('نزّله على جهازي أجربه',o.stage==='ready'?'o':'q',async()=>{note('ننزّله…');const r=await api('/api/order/get',{n});note(`نزل. افتح مجلد docker، ثم \u2066${r.folder}\u2069، ودبل كلك على \u2066start.command\u2069`)}));
+ if(['ready','part','done'].includes(o.stage)||o.good||(o.stage==='stop'&&o.track?.k&&(o.track.k>1||o.track.step>=2)))bar.push(bt('نزّله على جهازي أجربه',o.stage==='ready'?'o':'q',async()=>{note('ننزّله…');const r=await api('/api/order/get',{n});note(`نزل. افتح مجلد docker، ثم \u2066${r.folder}\u2069، ودبل كلك على \u2066start.command\u2069`)}));
  if(['ready','part'].includes(o.stage))bar.push(bt('أرسل التعديل','q',()=>post('edit',txt.value)));
  if(o.stage==='ready')bar.push(sure('اعتمد النسخة','q',o.bad?'فيه فحوصات فاشلة! تعتمد رغم كذا؟':'متأكد؟ اضغط مرة ثانية',async()=>{await api('/api/order/approve',{n});await ghLoad('order',n);note('اعتمدته. صار من تطبيقاتك.')}));
  if(['run','silent'].includes(o.stage))bar.unshift(sure('وقّفهم','o','متأكد؟ اضغط مرة ثانية',()=>post('stop','')));
